@@ -16,8 +16,8 @@ Y 98.0 to Y 97.5 to keep 0.5 mm from the new edge. The geometry was taken from
 the fabricated rev 1.5 board, which has an AM90 soldered to it.
 
 The first-run boards also carry a `phonetucked.dev/sd-net-2-0` legend under the
-OSHW mark, which has since been removed from the files. Apart from the notch, the
-via and that legend, the first-run boards match the current design.
+OSHW mark. It was briefly removed from the files and has been restored, so apart
+from the notch and the via, the first-run boards match the current design.
 
 **The outline as it stands in `hardware/` and `fab/` has not been fabricated.**
 
@@ -87,9 +87,11 @@ holes, which is what carries that load. The lever arm is unchanged.
 ### Differential pair impedance
 
 `USB_DP` and `USB_DM` are intended as a 90 R differential pair: 0.30 mm wide,
-0.346 mm gap on F.Cu, referenced to In1.Cu, solved with IPC-2141 against a
+0.334 mm gap on F.Cu, referenced to In1.Cu, solved with IPC-2141 against a
 standard 4-layer 1.6 mm stackup, 7628 prepreg at 0.1855 mm after lamination,
-Dk 4.74.
+Dk 4.74. That gives 89.5 R; the gap was specified as 0.346 mm (90.0 R) but is
+routed at 0.334 mm. The coupled gap holds for the first 5.9 mm from U1, then
+the pair fans out to the USB1 pins and the gap widens to 1.70 mm.
 
 This is a first-order closed-form approximation rather than a 2D field solve.
 The routed pair measures 10.11 mm and 9.50 mm, roughly 63 ps of flight time
