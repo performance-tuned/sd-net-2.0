@@ -61,7 +61,7 @@ will send a new drill file.
 prevent both connectors from seating.
 
 **5, Impedance, as a courtesy check.** `USB_DP` / `USB_DM` on F.Cu are
-intended as a 90 Ω differential pair: 0.30 mm wide, 0.346 mm gap, referenced to
+intended as a 90 Ω differential pair: 0.30 mm wide, 0.334 mm gap, referenced to
 In1.Cu, solved against your standard 4-layer 1.6 mm stackup (7628 prepreg,
 0.1855 mm after lamination, Dk 4.74). The pair is only ~10 mm long, so this is
 not critical, but if your stackup wants a different width or gap, please say
