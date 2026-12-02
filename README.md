@@ -9,8 +9,9 @@ hardware, everything in `hardware/` and `fab/` > CERN-OHL-S-2.0 > distribute a v
 documentation, everything in `docs/` > CC-BY-SA-4.0 > credit the source, share adaptations alike  
 software, the generators in `tools/` > GPL-3.0 > see `tools/LICENSE`
 
-| | |
-|---|---|
+
+| spec | rev 2.0 |
+| --- | --- |
 | controller | Genesys Logic GL823K, SSOP-16, LCSC C284879 |
 | board | 116.12 × 64.98 mm, 4 layers, 1.6 mm, ENIG |
 | finish | black soldermask, white legend |
@@ -19,65 +20,54 @@ software, the generators in `tools/` > GPL-3.0 > see `tools/LICENSE`
 
 boards are exclusively given away > not sold.
 
-**shoutout to [PCBWay](https://www.pcbway.com/) who sponsored the rev 2.0
-run > five boards, fabricated and assembled**
+shoutout to [PCBWay](https://www.pcbway.com/) who sponsored the rev 2.0 run > five boards, fabricated and assembled
 
 ## specifications
 
-**supply**  
-1 external rail. GL823K's only rated input is 5 V from VBUS (multimeter tested). VDD and VDDA are outputs of an on-chip band-gap regulator and carry decoupling only > never an external feed. card power is a separate switched net driven from the controller's current-limited output, with its bulk capacitance at the socket so card inrush never reaches the USB PHY rail. **four nets > eight capacitors > no external regulator**  
-review [`docs/POWER-DESIGN.md`](docs/POWER-DESIGN.md)
+**supply**
+5 V from VBUS, that's it. VDD and VDDA come off the chip's own regulator. card power is switched separately so inrush stays off the USB rail. more in [`docs/POWER-DESIGN.md`](docs/POWER-DESIGN.md)
 
-**land patterns**  
-KiCad ships no footprint matching any of the three parts on this board > SD-006M (SD slot) > AM90 (USB) > Everlight 12-215SYGC/S530-E2/TR8 (LED). i opted out of pulling them from easyeda2kicad and generated them from the manufacturers' recommended land patterns instead > dimension by dimension > 3D models the same way. every value is recorded in [`docs/LAND-PATTERNS.md`](docs/LAND-PATTERNS.md) > the USB plug's shell tabs sit in correctly sized plated slots rather than oversized round holes > the tabs are anchoring the board that cantilevers 75 mm out of a host port
+**land patterns**
+KiCad has no footprint for any of the three parts > SD-006M (SD slot) > AM90 (USB) > Everlight 12-215SYGC/S530-E2/TR8 (LED). i drew all three from the datasheets, 3D models too. every value is in [`docs/LAND-PATTERNS.md`](docs/LAND-PATTERNS.md). the board hangs 75 mm off a USB port, so the plug's shell tabs sit in plated slots
 
-**outline**  
-isosceles > symmetric about the axis the apex arc and all three connectors sit on > both sides 70.175 mm at 48.007 degrees, with the diagonals constructed as true tangents to the corner fillets
-
-**no external clock**  
-controller (GL823K-HCY04) has an on-chip clock source > 12 MHz crystal is not required.
-
-**no card detect**  
-by design. controller detects cards by polling the SD bus, which is why the socket's mechanical CD and WP are no connect
+**outline**
+isosceles > symmetric about the axis the apex arc and all three connectors sit on > both sides 70.175 mm at 48.007 degrees
 
 ## currently
 
-design is DRC clean.  
-0 violations and 0 unconnected  
-netlist is checked against intent > supply topology is confirmed on hardware at 3.38 V
+design is DRC clean. 0 violations, 0 unconnected
+measured 3.38 V on the supply
 
-**the first rev 2.0 run is untested**  
-five boards were built from files missing the USB1 edge notch > the AM90 cannot seat > none have been powered
-the notch is restored in these files > this outline has not been fabricated yet  
-[`docs/STATUS.md`](docs/STATUS.md) lists what is verified > what is not > and the checks to run on first articles.  
-review before ordering
+**first run never powered**
+the files were missing the USB notch, the plug can't seat. fixed in this repo, not fabbed yet.
+status in [`docs/STATUS.md`](docs/STATUS.md)
 
-## layout
+## files
 
-| Path | |
-|---|---|
+| path | what |
+| --- | --- |
 | `hardware/` | KiCad 10 project: schematic, PCB, footprints, 3D models |
-| `fab/v2.0-kicad/` | Gerbers, drill, BOM, pick-and-place, assembly drawing |
-| `fab/v2.0-pcbway/` | same board, RS-274X Gerbers and the two USB1 slots in alternate drill formats, made for PCBWay's CAM > use `fab/v2.0-kicad/` anywhere else |
-| `docs/` | Power design, land patterns, status |
-| `tools/` | Generators and checks |
+| `fab/v2.0-kicad/` | gerbers, drill, BOM, pick-and-place. use this one |
+| `fab/v2.0-pcbway/` | same board, formatted for PCBWay |
+| `docs/` | power, land patterns, status |
+| `tools/` | generators and checks |
 | `branding/` | OSHW mark for the silkscreen |
 
 ## building
 
-the package in `fab/v2.0-kicad/` uploads as-is. Its `README.md` states the
-stackup, the plated slots, the non-plated holes and the impedance target for the
-fab. To regenerate:
+`fab/v2.0-kicad/` uploads as-is. to regenerate:
 
-```sh
-./tools/gen_fab.py                    # fabrication package
-./tools/gen_footprints.py             # footprints
-./tools/gen_3dmodels.py               # 3D models
-./tools/verify_netlist.py             # netlist against intent, kept in tools/nets.py
-```
+    ./tools/gen_fab.py
+    ./tools/gen_footprints.py
+    ./tools/gen_3dmodels.py
+    ./tools/verify_netlist.py
 
-**do not run `Tools → Update Footprints from Library` in the PCB editor. KiCad
-stores pad angles absolutely & `U1` sits at 270 degrees > updating from the library strips those angles and shorts the part**  
-*also explained in [`docs/LAND-PATTERNS.md`](docs/LAND-PATTERNS.md)*
+**do not run `Tools > Update Footprints from Library` in the PCB editor.** KiCad stores pad angles absolutely & `U1` sits at 270 degrees > updating from the library strips those angles and shorts the part
 
-created by 1 - PT.
+## license
+
+`hardware/`, `fab/` > CERN-OHL-S-2.0
+`docs/` > CC-BY-SA-4.0
+`tools/` > GPL-3.0
+
+## created by 1 - PT.
