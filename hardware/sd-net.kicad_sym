@@ -64,7 +64,7 @@
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin power_out line
+			(pin power_in line
 				(at -17.78 7.62 0)
 				(length 5.08)
 				(name "VDDA"
